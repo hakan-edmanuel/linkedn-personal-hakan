@@ -1,198 +1,229 @@
-// ==========================
-// AOS Animation
-// ==========================
+(() => {
+  "use strict";
 
-AOS.init({
-    duration: 1000,
-    once: true
-});
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// ==========================
-// Typing Effect
-// ==========================
+  root.classList.add("js-ready");
 
-new Typed("#typing", {
-    strings: [
-        "Startup Builder",
-        "Business & Finance Enthusiast",
-        "Sportsman Enthusias",
-        "Future Business Professional"
-    ],
-    typeSpeed: 60,
-    backSpeed: 40,
-    backDelay: 1850,
-    loop: true
-});
+  const header = document.querySelector(".site-header");
+  const navToggle = document.querySelector(".nav-toggle");
+  const navLinks = Array.from(document.querySelectorAll(".nav-list a"));
+  const progress = document.querySelector(".scroll-progress");
+  const toTop = document.querySelector(".to-top");
 
-// ==========================
-// Navbar Scroll Effect
-// ==========================
+  /* ---------------------------------------------------------------
+     Navigation
+     --------------------------------------------------------------- */
 
-const nav = document.querySelector("nav");
-const navToggle = document.querySelector(".nav-toggle");
+  function isMenuOpen() {
+    return header.classList.contains("is-open");
+  }
 
-navToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", isOpen);
-    navToggle.innerHTML = isOpen
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
-});
+  function setMenu(open) {
+    header.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.classList.toggle("menu-open", open);
+  }
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => nav.classList.remove("open"));
-});
+  navToggle.addEventListener("click", () => setMenu(!isMenuOpen()));
 
-window.addEventListener("scroll", () => {
-    nav.classList.toggle("scrolled", window.scrollY > 60);
-});
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      if (isMenuOpen()) setMenu(false);
+    });
+  });
 
-// ==========================
-// Scroll Progress Bar
-// ==========================
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isMenuOpen()) {
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
 
-const progress = document.createElement("div");
+  document.addEventListener("click", (event) => {
+    if (isMenuOpen() && !header.contains(event.target)) setMenu(false);
+  });
 
-progress.style.position = "fixed";
-progress.style.top = "0";
-progress.style.left = "0";
-progress.style.height = "4px";
-progress.style.background = "#2563eb";
-progress.style.width = "0%";
-progress.style.zIndex = "99999";
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 920 && isMenuOpen()) setMenu(false);
+  });
 
-document.body.appendChild(progress);
+  /* ---------------------------------------------------------------
+     Active section indicator
+     --------------------------------------------------------------- */
 
-window.addEventListener("scroll", () => {
+  const linksById = new Map();
 
-    const scroll =
-        window.scrollY;
+  document.querySelectorAll("main section[id]").forEach((section) => {
+    const link = document.querySelector(`.nav-list a[href="#${section.id}"]`);
+    if (link) linksById.set(section.id, link);
+  });
 
-    const height =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
+  function activateSection(id) {
+    linksById.forEach((link, key) => {
+      if (key === id) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
 
-    progress.style.width =
-        (scroll / height) * 100 + "%";
+  function initSectionObserver() {
+    if (!("IntersectionObserver" in window)) return null;
 
-});
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top),
+          )[0];
 
-// ==========================
-// Scroll To Top Button
-// ==========================
+        if (current) activateSection(current.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+    );
 
-const topBtn = document.createElement("button");
+    document.querySelectorAll("main section[id]").forEach((section) => {
+      observer.observe(section);
+    });
 
-topBtn.innerHTML = "↑";
+    return observer;
+  }
 
-topBtn.className = "topBtn";
+  const sectionObserver = initSectionObserver();
 
-document.body.appendChild(topBtn);
+  function updateActiveFallback() {
+    if (sectionObserver) return;
 
-topBtn.style.position = "fixed";
-topBtn.style.bottom = "30px";
-topBtn.style.right = "30px";
-topBtn.style.width = "55px";
-topBtn.style.height = "55px";
-topBtn.style.border = "none";
-topBtn.style.borderRadius = "50%";
-topBtn.style.background = "#2563eb";
-topBtn.style.color = "white";
-topBtn.style.fontSize = "24px";
-topBtn.style.cursor = "pointer";
-topBtn.style.display = "none";
-topBtn.style.boxShadow = "0 15px 30px rgba(37,99,235,.35)";
-topBtn.style.transition = ".3s";
+    let currentId = "";
 
-window.addEventListener("scroll", () => {
+    document.querySelectorAll("main section[id]").forEach((section) => {
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+        currentId = section.id;
+      }
+    });
 
-    if (window.scrollY > 400) {
+    if (currentId && linksById.has(currentId)) activateSection(currentId);
+  }
 
-        topBtn.style.display = "block";
+  /* ---------------------------------------------------------------
+     Scroll state — one passive listener, one frame per scroll
+     --------------------------------------------------------------- */
 
+  let frame = 0;
+
+  function updateScrollState() {
+    frame = 0;
+
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    const ratio = Math.min(1, Math.max(0, scrollTop / maxScroll));
+
+    if (progress) progress.style.transform = `scaleX(${ratio})`;
+    if (toTop) toTop.classList.toggle("is-visible", scrollTop > 480);
+    header.classList.toggle("is-scrolled", scrollTop > 8);
+
+    updateActiveFallback();
+  }
+
+  function requestScrollUpdate() {
+    if (!frame) frame = window.requestAnimationFrame(updateScrollState);
+  }
+
+  window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+  window.addEventListener("resize", requestScrollUpdate, { passive: true });
+  updateScrollState();
+
+  if (toTop) {
+    toTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------
+     Below-the-fold reveal
+     --------------------------------------------------------------- */
+
+  const revealItems = document.querySelectorAll(".reveal");
+
+  if (revealItems.length) {
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) {
+      revealItems.forEach((item) => item.classList.add("is-revealed"));
     } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+      );
 
-        topBtn.style.display = "none";
+      revealItems.forEach((item) => revealObserver.observe(item));
+    }
+  }
 
+  /* ---------------------------------------------------------------
+     Copy email
+     --------------------------------------------------------------- */
+
+  const copyButton = document.querySelector("[data-copy-email]");
+  const copyLabel = copyButton ? copyButton.querySelector("[data-copy-label]") : null;
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
     }
 
-});
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    document.execCommand("copy");
+    field.remove();
+  }
 
-topBtn.onclick = () => {
+  if (copyButton) {
+    copyButton.addEventListener("click", async () => {
+      const email = copyButton.dataset.copyEmail;
 
-    window.scrollTo({
+      try {
+        await copyText(email);
+        copyButton.classList.add("is-copied");
+        if (copyLabel) copyLabel.textContent = "Copied";
+      } catch {
+        window.location.href = `mailto:${email}`;
+        return;
+      }
 
-        top: 0,
-
-        behavior: "smooth"
-
+      window.setTimeout(() => {
+        copyButton.classList.remove("is-copied");
+        if (copyLabel) copyLabel.textContent = "Copy email";
+      }, 2000);
     });
+  }
 
-};
+  /* ---------------------------------------------------------------
+     Footer year
+     --------------------------------------------------------------- */
 
-// ==========================
-// Mouse Glow Effect
-// ==========================
-
-const glow = document.createElement("div");
-
-glow.style.position = "fixed";
-glow.style.width = "280px";
-glow.style.height = "280px";
-glow.style.borderRadius = "50%";
-glow.style.background =
-"rgba(37,99,235,.12)";
-glow.style.filter = "blur(90px)";
-glow.style.pointerEvents = "none";
-glow.style.zIndex = "-1";
-
-document.body.appendChild(glow);
-
-document.addEventListener("mousemove", e => {
-
-    glow.style.left =
-        e.clientX - 140 + "px";
-
-    glow.style.top =
-        e.clientY - 140 + "px";
-
-});
-
-// ==========================
-// Active Navbar Link
-// ==========================
-
-const sections = document.querySelectorAll("section");
-const links = document.querySelectorAll("nav ul li a");
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const top = section.offsetTop - 150;
-
-        if (scrollY >= top) {
-
-            current = section.getAttribute("id");
-
-        }
-
-    });
-
-    links.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-console.log("Portfolio Ready 🚀");
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+})();
