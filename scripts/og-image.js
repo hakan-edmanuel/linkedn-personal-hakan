@@ -15,7 +15,7 @@ const html = `<!doctype html>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -24,91 +24,61 @@ const html = `<!doctype html>
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #f3f1e9;
-        color: #17221b;
+        background: #f5f3ee;
+        color: #242421;
         font-family: "Manrope", system-ui, sans-serif;
       }
       .wrap {
         display: flex;
         flex-direction: column;
         height: 100%;
-        padding: 52px 64px 40px;
+        padding: 54px 64px 38px;
       }
       .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #5d6a61;
+        color: #85837d;
         font-family: "DM Mono", monospace;
-        font-size: 15px;
+        font-size: 14px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-      }
-      .eyebrow::before {
-        content: "";
-        width: 9px;
-        height: 9px;
-        background: #f47d4d;
       }
       .stage {
         display: flex;
         flex: 1;
         align-items: center;
         justify-content: space-between;
-        gap: 40px;
+        gap: 56px;
       }
       h1 {
-        font-size: 100px;
-        font-weight: 800;
-        letter-spacing: -0.055em;
-        line-height: 0.9;
-      }
-      .mark {
-        display: inline-block;
-        padding: 0 0.06em 0.05em;
-        background: #d8f36a;
+        font-size: 92px;
+        font-weight: 500;
+        letter-spacing: -0.05em;
+        line-height: 0.96;
       }
       .role {
-        max-width: 26ch;
-        margin-top: 24px;
+        max-width: 24ch;
+        margin-top: 28px;
         font-size: 19px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.4;
+        font-weight: 500;
+        line-height: 1.45;
       }
       .portrait {
-        position: relative;
         flex: none;
-        width: 280px;
-      }
-      .portrait::before {
-        content: "";
-        position: absolute;
-        inset: 16px -16px -16px 16px;
-        border: 1px solid #17221b;
-        background: #d8f36a;
-      }
-      .portrait img {
-        position: relative;
-        width: 100%;
-        height: 356px;
-        padding: 8px;
-        border: 1px solid #17221b;
-        background: #fbfaf5;
+        width: 248px;
+        height: 320px;
         object-fit: cover;
         object-position: top center;
+        filter: grayscale(1) contrast(1.04);
       }
       .foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-top: 26px;
-        padding-top: 18px;
-        border-top: 1px solid rgba(23, 34, 27, 0.35);
-        color: #5d6a61;
+        padding-top: 16px;
+        border-top: 1px solid #d8d5cd;
+        color: #85837d;
         font-family: "DM Mono", monospace;
-        font-size: 14px;
-        letter-spacing: 0.07em;
+        font-size: 13px;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
       }
     </style>
@@ -118,12 +88,12 @@ const html = `<!doctype html>
       <p class="eyebrow">Portfolio — Jakarta, ID</p>
       <div class="stage">
         <div>
-          <h1>Hakan<br />Shabran<br /><span class="mark">Hutagaol.</span></h1>
-          <p class="role">Junior full stack Web Developer · Technology &amp; entrepreneurship</p>
+          <h1>Hakan Shabran<br />Hutagaol.</h1>
+          <p class="role">
+            Junior full stack Web Developer<br />Technology &amp; entrepreneurship
+          </p>
         </div>
-        <div class="portrait">
-          <img src="data:image/jpeg;base64,${portrait}" alt="" />
-        </div>
+        <img class="portrait" src="data:image/jpeg;base64,${portrait}" alt="" />
       </div>
       <div class="foot">
         <span>hakanshabran828@gmail.com</span>
