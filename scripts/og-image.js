@@ -24,8 +24,8 @@ const html = `<!doctype html>
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #f5f3ee;
-        color: #242421;
+        background: #ffffff;
+        color: #101820;
         font-family: "Manrope", system-ui, sans-serif;
       }
       .wrap {
@@ -35,7 +35,7 @@ const html = `<!doctype html>
         padding: 54px 64px 38px;
       }
       .eyebrow {
-        color: #85837d;
+        color: #5a7186;
         font-family: "DM Mono", monospace;
         font-size: 14px;
         letter-spacing: 0.14em;
@@ -67,15 +67,14 @@ const html = `<!doctype html>
         height: 320px;
         object-fit: cover;
         object-position: top center;
-        filter: grayscale(1) contrast(1.04);
       }
       .foot {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding-top: 16px;
-        border-top: 1px solid #d8d5cd;
-        color: #85837d;
+        border-top: 1px solid #d4e4f3;
+        color: #5a7186;
         font-family: "DM Mono", monospace;
         font-size: 13px;
         letter-spacing: 0.06em;

@@ -1,15 +1,17 @@
 /* ---------------------------------------------------------------
    Hakan — portfolio styles
-   Quiet editorial system: warm paper, ink, hairline rules.
-   Solid colours only. No gradients, no accent highlights.
+   Quiet editorial system: white paper, ink, light blue wash,
+   hairline rules. Solid colours only. No gradients.
    --------------------------------------------------------------- */
 
 :root {
-  --paper: #f5f3ee;
-  --surface: #eceae4;
-  --ink: #ffff0e;
-  --muted: #85837d;
-  --line: #d8d5cd;
+  --paper: #ffffff;
+  --surface: #e9f3fd;
+  --surface-deep: #d8e9f9;
+  --ink: #101820;
+  --muted: #5a7186;
+  --line: #d4e4f3;
+  --accent: #2f6fb2;
   --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad: clamp(20px, 5.5vw, 72px);
@@ -75,7 +77,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -149,7 +151,7 @@ h3 {
   position: fixed;
   inset: 0 0 auto 0;
   height: 1px;
-  background: var(--ink);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: 0 50%;
   z-index: 200;
@@ -166,7 +168,7 @@ h3 {
 }
 
 .site-header.is-scrolled {
-  border-bottom-color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 .header-inner {
@@ -207,7 +209,7 @@ h3 {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--muted);
+  background: var(--accent);
 }
 
 .nav-toggle {
@@ -286,7 +288,7 @@ h3 {
   right: 0;
   bottom: 2px;
   height: 1px;
-  background: var(--ink);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.22s ease;
@@ -294,7 +296,7 @@ h3 {
 
 .nav-list a:hover,
 .nav-list a[aria-current="true"] {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .nav-list a:hover::after,
@@ -420,9 +422,9 @@ h3 {
   align-items: center;
   gap: 8px;
   padding: 11px 16px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--accent);
   background: transparent;
-  color: var(--ink);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 500;
   text-decoration: none;
@@ -436,7 +438,7 @@ h3 {
 }
 
 .btn:hover {
-  background: var(--ink);
+  background: var(--accent);
   color: var(--paper);
 }
 
@@ -445,13 +447,14 @@ h3 {
 }
 
 .btn-solid {
-  background: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--paper);
 }
 
 .btn-solid:hover {
   background: transparent;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .hero-socials {
@@ -478,8 +481,8 @@ h3 {
 }
 
 .social-link:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .social-link .icon {
@@ -496,7 +499,7 @@ h3 {
 
 .portrait-frame {
   overflow: hidden;
-  background: var(--surface);
+  background: var(--surface-deep);
 }
 
 .portrait-frame img {
@@ -504,7 +507,6 @@ h3 {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: top center;
-  filter: grayscale(1) contrast(1.04);
 }
 
 .portrait-note {
@@ -586,7 +588,7 @@ h3 {
 }
 
 .facts {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--accent);
 }
 
 .facts div {
@@ -788,7 +790,8 @@ h3 {
 }
 
 .work-link:hover {
-  border-color: var(--ink);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .work-link:hover .icon {
@@ -834,7 +837,7 @@ h3 {
   display: inline-block;
   margin-top: 28px;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--accent);
   font-size: clamp(1rem, 2.6vw, 1.55rem);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -845,8 +848,8 @@ h3 {
 }
 
 .contact-email:hover {
-  color: var(--muted);
-  border-color: var(--muted);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .contact-actions {
@@ -879,8 +882,8 @@ h3 {
 }
 
 .copy-btn.is-copied {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--paper);
 }
 
@@ -1032,7 +1035,7 @@ h3 {
   }
 
   .nav-list a[aria-current="true"] {
-    color: var(--ink);
+    color: var(--accent);
   }
 
   .cv-link {
