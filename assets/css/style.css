@@ -11,12 +11,20 @@
   --line: rgba(23, 34, 27, 0.18);
   --line-soft: rgba(23, 34, 27, 0.1);
   --line-invert: rgba(243, 241, 233, 0.22);
+  --line-on-accent: rgba(23, 34, 27, 0.35);
+  --eyebrow-invert: rgba(243, 241, 233, 0.6);
+  --text-invert-soft: rgba(243, 241, 233, 0.7);
+  --muted-invert: rgba(243, 241, 233, 0.62);
+  --eyebrow-ink: rgba(23, 34, 27, 0.72);
   --lime: #d8f36a;
   --orange: #f47d4d;
+  --green: #5fa53a;
+  --green-glow: rgba(95, 165, 58, 0.35);
   --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad: clamp(20px, 5vw, 56px);
   --header-h: 72px;
+  --label-col: minmax(120px, 200px);
 }
 
 *,
@@ -104,6 +112,13 @@ button {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 .wrap {
@@ -196,17 +211,17 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5fa53a;
+  background: var(--green);
   animation: status-pulse 2.6s ease-out infinite;
 }
 
 @keyframes status-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(95, 165, 58, 0.35);
+    box-shadow: 0 0 0 0 var(--green-glow);
   }
   55% {
-    box-shadow: 0 0 0 5px rgba(95, 165, 58, 0);
+    box-shadow: 0 0 0 5px transparent;
   }
 }
 
@@ -352,7 +367,7 @@ button {
 
 .section-head {
   display: grid;
-  grid-template-columns: minmax(120px, 200px) 1fr;
+  grid-template-columns: var(--label-col) 1fr;
   gap: 24px;
   align-items: start;
   margin-bottom: clamp(36px, 5vw, 64px);
@@ -471,24 +486,24 @@ button {
   list-style: none;
 }
 
-.hero-socials a {
+.social-link {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
 }
 
-.hero-socials a:hover {
+.social-link:hover {
   border-bottom-color: var(--ink);
 }
 
-.hero-socials .icon {
+.social-link .icon {
   width: 14px;
   height: 14px;
 }
@@ -673,7 +688,7 @@ button {
 }
 
 .section-dark .eyebrow {
-  color: rgba(243, 241, 233, 0.6);
+  color: var(--eyebrow-invert);
 }
 
 .section-dark .eyebrow::before {
@@ -718,7 +733,7 @@ button {
 
 .focus-card p {
   margin-top: 8px;
-  color: rgba(243, 241, 233, 0.62);
+  color: var(--muted-invert);
   font-size: 13px;
   line-height: 1.5;
   transition: color 0.25s ease;
@@ -900,13 +915,13 @@ button {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(120px, 200px) 1fr;
+  grid-template-columns: var(--label-col) 1fr;
   gap: 24px;
   align-items: start;
 }
 
 .section-contact .eyebrow {
-  color: rgba(23, 34, 27, 0.72);
+  color: var(--eyebrow-ink);
   padding-top: 10px;
 }
 
@@ -984,29 +999,7 @@ button {
   gap: 22px;
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid rgba(23, 34, 27, 0.35);
-}
-
-.contact-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.contact-links a:hover {
-  border-bottom-color: var(--ink);
-}
-
-.contact-links .icon {
-  width: 14px;
-  height: 14px;
+  border-top: 1px solid var(--line-on-accent);
 }
 
 /* ---------------------------------------------------------------
@@ -1016,7 +1009,7 @@ button {
 .site-footer {
   padding-block: 26px;
   background: var(--ink);
-  color: rgba(243, 241, 233, 0.7);
+  color: var(--text-invert-soft);
 }
 
 .footer-inner {
@@ -1083,13 +1076,13 @@ button {
    --------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  html.js-ready .reveal {
+  html.reveal-ready .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
   }
 
-  html.js-ready .reveal.is-revealed {
+  html.reveal-ready .reveal.is-revealed {
     opacity: 1;
     transform: none;
   }

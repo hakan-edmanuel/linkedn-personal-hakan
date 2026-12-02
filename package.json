@@ -4,9 +4,11 @@
   "private": true,
   "description": "Personal portfolio of Hakan Shabran Hutagaol",
   "scripts": {
-    "start": "node tests/server.js 4173",
+    "start": "node scripts/serve.js 4173",
+    "validate": "html-validate index.html",
+    "og:image": "node scripts/og-image.js",
     "test": "playwright test",
-    "validate": "html-validate index.html"
+    "check": "npm run validate && npm test"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",

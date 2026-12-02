@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const port = Number(process.argv[2] || 4173);
+const port = Number(process.argv[2]) || 4173;
 
 const types = {
   ".html": "text/html; charset=utf-8",
@@ -16,25 +16,43 @@ const types = {
   ".pdf": "application/pdf",
 };
 
+function send(response, status, body) {
+  response.writeHead(status, {
+    "Content-Type": "text/plain; charset=utf-8",
+    "Cache-Control": "no-store",
+  });
+  response.end(body);
+}
+
 http
   .createServer((request, response) => {
-    const pathname = new URL(request.url, `http://${request.headers.host}`).pathname;
-    const requested = pathname === "/" ? "/index.html" : decodeURIComponent(pathname);
-    const file = path.join(root, path.normalize(requested));
+    let pathname;
 
-    if (!file.startsWith(root)) {
-      response.writeHead(403, { "Content-Type": "text/plain" }).end("Forbidden");
+    try {
+      pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+    } catch {
+      send(response, 400, "Bad request");
+      return;
+    }
+
+    const requested = pathname === "/" ? "/index.html" : pathname;
+    const file = path.join(root, path.normalize(requested));
+    const relative = path.relative(root, file);
+
+    if (relative.startsWith("..") || path.isAbsolute(relative)) {
+      send(response, 403, "Forbidden");
       return;
     }
 
     fs.readFile(file, (error, data) => {
       if (error) {
-        response.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
+        send(response, 404, "Not found");
         return;
       }
 
       response.writeHead(200, {
         "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream",
+        "Cache-Control": "no-store",
       });
       response.end(data);
     });
