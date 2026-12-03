@@ -1,4 +1,15 @@
+const fs = require("node:fs");
+const path = require("node:path");
 const { test, expect } = require("@playwright/test");
+
+const root = path.resolve(__dirname, "..");
+
+function listFiles(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const file = path.join(directory, entry.name);
+    return entry.isDirectory() ? listFiles(file) : [file];
+  });
+}
 
 test.describe("portfolio page", () => {
   test("loads without console errors and exposes every navigation target", async ({ page }) => {
@@ -49,6 +60,21 @@ test.describe("portfolio page", () => {
     for (const path of paths.filter(Boolean)) {
       const response = await request.get(path);
       expect(response.ok(), `${path} should resolve`).toBeTruthy();
+    }
+  });
+
+  test("every file under assets is referenced by the site", () => {
+    const sources = ["index.html", "assets/css/style.css", "assets/js/main.js"].map(
+      (file) => fs.readFileSync(path.join(root, file), "utf8"),
+    );
+
+    for (const file of listFiles(path.join(root, "assets"))) {
+      const relative = path.relative(root, file).split(path.sep).join("/");
+
+      expect(
+        sources.some((source) => source.includes(relative)),
+        `${relative} is not referenced and should be removed`,
+      ).toBe(true);
     }
   });
 
@@ -129,11 +155,13 @@ test.describe("portfolio page", () => {
     await expect(page.locator("body")).not.toHaveClass(/menu-open/);
   });
 
-  test("reduced motion disables ticker animation and reveal hiding", async ({ page }) => {
+  test("reduced motion disables smooth scrolling and skips the reveal setup", async ({
+    page,
+  }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
 
-    await expect(page.locator(".ticker-track")).toHaveCSS("animation-name", "none");
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
     await expect(page.locator(".reveal").first()).toHaveCSS("opacity", "1");
 
     const revealArmed = await page.evaluate(() =>
@@ -186,6 +214,25 @@ test.describe("portfolio page", () => {
     await expect
       .poll(() => aboutLink.getAttribute("aria-current"))
       .toBe("true");
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("mobile navigation is usable", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto("/");
+
+      const nav = page.locator("#primary-nav");
+
+      await expect(page.locator(".nav-toggle")).toBeHidden();
+      await expect(nav).toBeVisible();
+
+      await nav.locator('a[href="#work"]').click();
+
+      await expect(page).toHaveURL(/#work$/);
+      await expect(page.locator("#work")).toBeInViewport();
+    });
   });
 
   test("copy email gives feedback and copies the address", async ({ page, context }) => {

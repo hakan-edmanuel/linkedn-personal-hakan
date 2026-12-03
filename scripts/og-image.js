@@ -15,7 +15,7 @@ const html = `<!doctype html>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -24,9 +24,9 @@ const html = `<!doctype html>
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #ffffff;
-        color: #101820;
-        font-family: "Manrope", system-ui, sans-serif;
+        background: #f4f1ea;
+        color: #1c1a17;
+        font-family: "Instrument Sans", system-ui, sans-serif;
       }
       .wrap {
         display: flex;
@@ -35,8 +35,8 @@ const html = `<!doctype html>
         padding: 54px 64px 38px;
       }
       .eyebrow {
-        color: #5a7186;
-        font-family: "DM Mono", monospace;
+        color: #655f54;
+        font-family: "IBM Plex Mono", monospace;
         font-size: 14px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
@@ -49,9 +49,11 @@ const html = `<!doctype html>
         gap: 56px;
       }
       h1 {
+        font-family: "Fraunces", Georgia, serif;
         font-size: 92px;
         font-weight: 500;
-        letter-spacing: -0.05em;
+        font-variation-settings: "SOFT" 30, "WONK" 0;
+        letter-spacing: -0.035em;
         line-height: 0.96;
       }
       .role {
@@ -73,9 +75,9 @@ const html = `<!doctype html>
         align-items: center;
         justify-content: space-between;
         padding-top: 16px;
-        border-top: 1px solid #d4e4f3;
-        color: #5a7186;
-        font-family: "DM Mono", monospace;
+        border-top: 1px solid #d9d2c4;
+        color: #655f54;
+        font-family: "IBM Plex Mono", monospace;
         font-size: 13px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
