@@ -12,9 +12,9 @@
   --muted: #655f54;
   --line: #d9d2c4;
   --accent: #9a3412;
-  --display: "Fraunces", "Iowan Old Style", Georgia, serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --pad: clamp(20px, 5.5vw, 72px);
   --header-h: 64px;
   --label-col: minmax(112px, 176px);
@@ -69,10 +69,8 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 30, "WONK" 0;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -191,16 +189,15 @@ h3 {
   font-family: var(--display);
   font-size: 17px;
   font-weight: 600;
-  font-variation-settings: "SOFT" 50, "WONK" 1;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   line-height: 1;
   text-decoration: none;
-  transition: font-variation-settings 0.25s ease;
+  transition: font-weight 0.25s ease;
 }
 
 .logo:hover,
 .footer-logo:hover {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-weight: 700;
 }
 
 .logo span,
@@ -284,9 +281,8 @@ h3 {
   color: var(--muted);
   font-size: 12.5px;
   font-weight: 500;
-  font-variation-settings: "wght" 500;
   text-decoration: none;
-  transition: color 0.2s ease, font-variation-settings 0.25s ease;
+  transition: color 0.2s ease, font-weight 0.25s ease;
 }
 
 .nav-list a span {
@@ -312,7 +308,7 @@ h3 {
 .nav-list a:hover,
 .nav-list a[aria-current="true"] {
   color: var(--accent);
-  font-variation-settings: "wght" 640;
+  font-weight: 600;
 }
 
 .nav-list a:hover::after,
@@ -407,8 +403,8 @@ h3 {
 .hero h1 {
   margin-top: 22px;
   font-size: clamp(3rem, 6.3vw, 5.6rem);
-  letter-spacing: -0.035em;
-  line-height: 0.96;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 
 .hero-role {
@@ -443,10 +439,9 @@ h3 {
   color: var(--accent);
   font-size: 12px;
   font-weight: 500;
-  font-variation-settings: "wght" 520;
   text-decoration: none;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
-    font-variation-settings 0.25s ease;
+    font-weight 0.25s ease;
 }
 
 .btn .icon {
@@ -458,7 +453,7 @@ h3 {
 .btn:hover {
   background: var(--accent);
   color: var(--paper);
-  font-variation-settings: "wght" 650;
+  font-weight: 600;
 }
 
 .btn:hover .icon {
@@ -495,16 +490,14 @@ h3 {
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 500;
-  font-variation-settings: "wght" 500;
   text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease,
-    font-variation-settings 0.25s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, font-weight 0.25s ease;
 }
 
 .social-link:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
-  font-variation-settings: "wght" 640;
+  font-weight: 600;
 }
 
 .social-link .icon {
@@ -670,11 +663,6 @@ h3 {
   font-size: 1.05rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  transition: font-variation-settings 0.3s ease;
-}
-
-.focus-card:hover h3 {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 .focus-card p {
@@ -770,11 +758,6 @@ h3 {
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.12;
-  transition: font-variation-settings 0.3s ease;
-}
-
-.work-card:hover .work-body h3 {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
 }
 
 .work-body p {
@@ -811,9 +794,8 @@ h3 {
   border-bottom: 1px solid var(--line);
   font-size: 12px;
   font-weight: 500;
-  font-variation-settings: "wght" 500;
   text-decoration: none;
-  transition: border-color 0.2s ease, font-variation-settings 0.25s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, font-weight 0.25s ease;
 }
 
 .work-link .icon {
@@ -825,7 +807,7 @@ h3 {
 .work-link:hover {
   color: var(--accent);
   border-color: var(--accent);
-  font-variation-settings: "wght" 640;
+  font-weight: 600;
 }
 
 .work-link:hover .icon {
@@ -874,19 +856,17 @@ h3 {
   border-bottom: 1px solid var(--accent);
   font-size: clamp(1rem, 2.6vw, 1.55rem);
   font-weight: 500;
-  font-variation-settings: "wght" 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
   text-decoration: none;
   overflow-wrap: anywhere;
-  transition: color 0.2s ease, border-color 0.2s ease,
-    font-variation-settings 0.25s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, font-weight 0.25s ease;
 }
 
 .contact-email:hover {
   color: var(--accent);
   border-color: var(--accent);
-  font-variation-settings: "wght" 640;
+  font-weight: 600;
 }
 
 .contact-actions {
