@@ -1,11 +1,7 @@
-const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("@playwright/test");
 
 const root = path.resolve(__dirname, "..");
-const portrait = fs
-  .readFileSync(path.join(root, "assets/images/hakan.jpg"))
-  .toString("base64");
 const output = path.join(root, "assets/images/og-cover.jpg");
 
 const html = `<!doctype html>
@@ -44,30 +40,48 @@ const html = `<!doctype html>
       .stage {
         display: flex;
         flex: 1;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
         gap: 56px;
+        padding-bottom: 44px;
       }
       h1 {
         font-family: "Geist", system-ui, sans-serif;
         font-size: 92px;
         font-weight: 600;
         letter-spacing: -0.045em;
-        line-height: 1;
+        line-height: 0.98;
       }
       .role {
         max-width: 24ch;
-        margin-top: 28px;
+        margin-top: 24px;
         font-size: 19px;
         font-weight: 500;
         line-height: 1.45;
       }
-      .portrait {
+      .services {
+        width: 300px;
         flex: none;
-        width: 248px;
-        height: 320px;
-        object-fit: cover;
-        object-position: top center;
+        list-style: none;
+        border-top: 1px solid #9a3412;
+      }
+      .services li {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 0;
+        border-bottom: 1px solid #d9d2c4;
+      }
+      .services span {
+        color: #655f54;
+        font-family: "Geist Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+      }
+      .services b {
+        font-size: 17px;
+        font-weight: 500;
       }
       .foot {
         display: flex;
@@ -91,7 +105,10 @@ const html = `<!doctype html>
           <h1>Hakan Shabran<br />Hutagaol.</h1>
           <p class="role">Web Developer &amp; Designer<br />Jakarta, Indonesia</p>
         </div>
-        <img class="portrait" src="data:image/jpeg;base64,${portrait}" alt="" />
+        <ul class="services">
+          <li><span>01</span><b>Web Development</b></li>
+          <li><span>02</span><b>Web Design</b></li>
+        </ul>
       </div>
       <div class="foot">
         <span>hakanshabran828@gmail.com</span>

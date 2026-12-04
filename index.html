@@ -126,11 +126,6 @@
       <div class="header-inner wrap">
         <a class="logo" href="#home" aria-label="Hakan — home">Hakan<span>.</span></a>
 
-        <p class="status">
-          <span class="status-dot" aria-hidden="true"></span>
-          Open to freelance
-        </p>
-
         <button
           class="nav-toggle"
           type="button"
@@ -167,16 +162,19 @@
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="wrap hero-grid">
-          <div>
+          <div class="hero-head">
             <p class="eyebrow">Jakarta, Indonesia</p>
 
-            <h1 id="hero-title">Hakan Shabran<br />Hutagaol.</h1>
+            <h1 id="hero-title">Hakan Shabran Hutagaol.</h1>
+          </div>
 
+          <div class="hero-copy">
             <p class="hero-role">Web Developer &amp; Designer</p>
 
             <p class="hero-lead">
-              I design and build responsive websites for individuals and small businesses — clear
-              layouts, careful typography, and hand-written HTML, CSS, and JavaScript.
+              I build responsive websites by hand and design the layout, typography, and visual
+              direction behind them — for individuals and small businesses that need a clear,
+              credible place to present their work.
             </p>
 
             <div class="hero-actions">
@@ -193,54 +191,45 @@
                 </svg>
               </a>
             </div>
-
-            <ul class="hero-socials">
-              <li>
-                <a
-                  class="social-link"
-                  href="https://www.linkedin.com/in/hakan-shabran-hutagaol-48b294393/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="icon icon-brand" aria-hidden="true" focusable="false">
-                    <use href="#icon-linkedin" />
-                  </svg>
-                  LinkedIn
-                  <span class="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  class="social-link"
-                  href="https://github.com/hakan-edmanuel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="icon icon-brand" aria-hidden="true" focusable="false">
-                    <use href="#icon-github" />
-                  </svg>
-                  GitHub
-                  <span class="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
-            </ul>
           </div>
+        </div>
 
-          <div class="hero-portrait">
-            <figure class="portrait-frame">
-              <img
-                src="assets/images/hakan.jpg"
-                alt="Portrait of Hakan Shabran Hutagaol"
-                width="388"
-                height="478"
-                fetchpriority="high"
-              />
-            </figure>
-            <p class="portrait-note">
-              <span>Availability</span>
-              Open to freelance projects
-            </p>
-          </div>
+        <div class="wrap hero-foot">
+          <ul class="hero-socials">
+            <li>
+              <a
+                class="social-link"
+                href="https://www.linkedin.com/in/hakan-shabran-hutagaol-48b294393/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon icon-brand" aria-hidden="true" focusable="false">
+                  <use href="#icon-linkedin" />
+                </svg>
+                LinkedIn
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="social-link"
+                href="https://github.com/hakan-edmanuel"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon icon-brand" aria-hidden="true" focusable="false">
+                  <use href="#icon-github" />
+                </svg>
+                GitHub
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          </ul>
+
+          <p class="hero-availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to freelance projects
+          </p>
         </div>
       </section>
 
@@ -252,7 +241,7 @@
             <span>JavaScript</span>
             <span>Responsive design</span>
             <span>Git &amp; GitHub</span>
-            <span>Vercel</span>
+            <span>React</span>
             <span>Open to freelance</span>
           </div>
         </div>
@@ -268,20 +257,24 @@
           <div class="services section-body">
             <article class="service">
               <span class="card-index">01</span>
-              <h3>Web Development</h3>
-              <p>
-                Custom websites built by hand with HTML, CSS, and JavaScript. Responsive layouts,
-                accessible markup, and code that stays easy to maintain.
-              </p>
+              <div class="service-body">
+                <h3>Web Development</h3>
+                <p>
+                  Custom websites built by hand with HTML, CSS, and JavaScript. Responsive layouts,
+                  accessible markup, and code that stays easy to maintain.
+                </p>
+              </div>
             </article>
 
             <article class="service">
               <span class="card-index">02</span>
-              <h3>Web Design</h3>
-              <p>
-                Layout, typography, and visual direction shaped around your content and audience.
-                Clean interfaces that stay readable on phones, tablets, and desktops.
-              </p>
+              <div class="service-body">
+                <h3>Web Design</h3>
+                <p>
+                  Layout, typography, and visual direction shaped around your content and audience.
+                  Clean interfaces that stay readable on phones, tablets, and desktops.
+                </p>
+              </div>
             </article>
           </div>
         </div>
@@ -298,9 +291,9 @@
             <figure class="project-media">
               <img
                 src="assets/images/haven-jakarta-2026.jpeg"
-                alt="Teenagers coding together at a Hack Club Haven game jam"
-                width="800"
-                height="450"
+                alt="Three team members at the Haven Jakarta 2026 Hack Club game jam"
+                width="900"
+                height="1200"
                 loading="lazy"
                 decoding="async"
               />
@@ -353,19 +346,16 @@
           <div class="about-grid section-body">
             <div class="about-body">
               <p class="about-lead">
-                I'm Hakan, a web developer and designer based in Jakarta. I build websites for
-                people who need a clear, well-organized place to present their work or business.
+                I'm Hakan, a web developer and designer based in Jakarta. I build clear,
+                well-organized websites for individuals and small businesses.
               </p>
               <p>
-                I work by hand with HTML, CSS, and JavaScript — no templates, no page builders. I
-                start from the content and structure, design the layout and typography around it,
-                and finish with the details that make a page feel complete: consistent spacing,
-                readable type, and behaviour that holds up on small screens.
+                I work by hand with HTML, CSS, and JavaScript: I design the layout and typography
+                around the content, then build it so the page holds up on every screen size.
               </p>
               <p>
-                I'm in my final year of high school and currently studying backend development with
-                NestJS. Longer term I'm interested in AI, product design, and technology that
-                solves practical problems — the same curiosity I bring to every project.
+                I'm in my final year of high school and studying backend development with NestJS.
+                Longer term I'm drawn to AI and product design.
               </p>
             </div>
 
@@ -408,11 +398,8 @@
 
               <div class="experience-detail">
                 <p class="experience-kicker">Hackathon · Team project</p>
-                <h3>Bounce Vector — Concept &amp; Programming</h3>
-                <p class="experience-summary">
-                  Built with a team at Haven Jakarta 2026. I conceptualized the game and programmed
-                  its implementation.
-                </p>
+                <h3>Bounce Vector</h3>
+                <p class="experience-role">Concept development &amp; programming</p>
               </div>
 
               <p class="experience-org">Haven Jakarta 2026<br />Hack Club</p>
@@ -434,11 +421,11 @@
                 and what you need — email is the fastest way to reach me.
               </p>
 
-              <a class="contact-email" href="mailto:hakanshabran828@gmail.com">
-                hakanshabran828@gmail.com
-              </a>
+              <div class="contact-email-row">
+                <a class="contact-email" href="mailto:hakanshabran828@gmail.com">
+                  hakanshabran828@gmail.com
+                </a>
 
-              <div class="contact-actions">
                 <button
                   class="copy-btn"
                   type="button"
@@ -488,14 +475,15 @@
         <a class="footer-logo" href="#home">Hakan<span>.</span></a>
         <p>© <span id="year">2026</span> Hakan Shabran Hutagaol</p>
         <p>Jakarta, Indonesia</p>
+
+        <button class="to-top" type="button">
+          <span>Back to top</span>
+          <svg aria-hidden="true" focusable="false">
+            <use href="#icon-top" />
+          </svg>
+        </button>
       </div>
     </footer>
-
-    <button class="to-top" type="button" aria-label="Back to top">
-      <svg aria-hidden="true" focusable="false">
-        <use href="#icon-top" />
-      </svg>
-    </button>
 
     <script src="assets/js/main.js"></script>
   </body>
