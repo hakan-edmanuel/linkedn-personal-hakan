@@ -89,9 +89,7 @@ const html = `<!doctype html>
       <div class="stage">
         <div>
           <h1>Hakan Shabran<br />Hutagaol.</h1>
-          <p class="role">
-            Junior full stack Web Developer<br />Technology &amp; entrepreneurship
-          </p>
+          <p class="role">Web Developer &amp; Designer<br />Jakarta, Indonesia</p>
         </div>
         <img class="portrait" src="data:image/jpeg;base64,${portrait}" alt="" />
       </div>
